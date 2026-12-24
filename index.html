@@ -58,10 +58,7 @@ async function ask(q){
     wait.remove();const answer=data.reply||'Maaf kak, jawaban belum tersedia.';
     conversation.push({role:'user',content:q},{role:'assistant',content:answer});
     await showTypedAnswer(answer,!!data.store_link);
-  }catch(err){
-    wait.remove();const [reply,link]=localAnswer(q);await showTypedAnswer(reply+'\n\nCatatan: '+err.message,link);
-  }finally{send.disabled=false;input.focus()}
-}
+  }catch
 form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');input.value='';ask(q)});
 document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.q;add(q,'user');ask(q)}));
 add('Halo kak! 👋 Saya SARA, admin Ebook Digital. Silakan tanyakan apa saja—tentang ebook, ide usaha, AI, pemasaran, bisnis online, rekomendasi produk, harga, maupun cara pembelian. Saya akan berusaha memberi penjelasan yang lebih lengkap, langkah demi langkah, dan mudah dipahami. Untuk informasi transaksi atau harga terbaru, saya tetap akan mengarahkan kakak ke etalase resmi agar tidak salah informasi. 😊');
