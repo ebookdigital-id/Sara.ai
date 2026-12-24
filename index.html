@@ -47,9 +47,9 @@ async function showTypedAnswer(text,link=false){
   // Jeda singkat seperti admin sedang membaca dan mengetik, lalu tampilkan bertahap.
   const delay=Math.max(2200,Math.min(8500,chars.length*17));
   const step=Math.max(1,Math.ceil(chars.length/(delay/22)));
-  for(let i=0;i<chars.length;i+=step){t.textContent=chars.slice(0,i+step).join('');messages.scrollTop=messages.scrollHeight;await sleep(22)}
+  for(let i=0;i<chars.length;i+=step){t.textContent=chars.slice(0,i+step).join('');messages.scrollTop=messages.scrollHeight;
   t.textContent=String(text);
-  if(link){const a=document.createElement;a.className='cta';a.href=STORE;a.target='_blank';a.rel='';a.textContent='Buka Katalog & Checkout';el.appendChild(a)}
+';a.textContent='Buka Katalog & Checkout';el.appendChild(a)}
   messages.scrollTop=messages.scrollHeight;
 }
 async function ask(q){
