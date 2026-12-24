@@ -13,7 +13,7 @@ header{padding:18px;background:linear-gradient(120deg,#f28c28,#f7ad48);color:#ff
 </style></head><body><section class="app" aria-label="Chat SARA AI">
 <header><div class="avatar">S</div><div><h1>SARA AI</h1><p>Admin & teman belanja Ebook Digital</p></div><div class="status">● ONLINE</div></header>
 <main id="messages" aria-live="polite"></main>
-<div class="quick"><button data-q="Rekomendasikan ebook untuk pemula">Ebook pemula</button><button data-q="Saya ingin belajar bisnis kuliner">Bisnis kuliner</button><button data-q="Ada ebook tentang TikTok Affiliate?">TikTok Affiliate</button><button data-q="Bagaimana cara membeli ebook?">Cara membeli</button><button data-q="Tampilkan katalog ebook">Katalog</button></div>
+<div class="quick"><button data-q="Saya masih pemula, rekomendasikan ebook yang cocok">Rekomendasi pemula</button><button data-q="Saya ingin belajar jualan dan bisnis kuliner">Bisnis kuliner</button><button data-q="Saya mau belajar TikTok Affiliate dari awal">TikTok Affiliate</button><button data-q="Saya tertarik, bantu saya memilih ebook yang tepat">Bantu pilih ebook</button><button data-q="Bagaimana cara membeli ebook?">Cara checkout</button><button data-q="Tampilkan katalog ebook">Katalog</button></div>
 <form id="chatForm"><input id="question" autocomplete="off" maxlength="1500" placeholder="Tulis pertanyaan kak..." aria-label="Tulis pertanyaan"><button id="sendBtn" type="submit">Kirim</button></form>
 <footer>Belanja aman melalui etalase resmi Lynk.id Ebook Digital</footer></section>
 <script>
@@ -32,13 +32,15 @@ const products=[
 {name:'345 Hook TikTok Affiliate',price:'Rp70.000',tags:['tiktok','affiliate','afiliasi','hook']},
 {name:'540+ Produk Digital Premium',price:'Rp99.000',tags:['produk digital','bundling','paket','premium']}
 ];
-function localAnswer(q){const s=q.toLowerCase();if(/^(hai|halo|hello|assalam|pagi|siang|sore|malam)/.test(s))return ['Halo kak! 👋 Selamat datang di Ebook Digital. Saya SARA, siap membantu memilih ebook, menjelaskan cara pembelian, dan menjawab pertanyaan seputar toko. Kakak sedang ingin belajar apa? 😊',false];
-if(/(katalog|daftar ebook|semua ebook|produk apa)/.test(s))return ['Berikut beberapa produk yang tercatat di katalog SARA:\n'+products.map(p=>'• '+p.name+' — '+p.price).join('\n')+'\n\nHarga dan ketersediaan bisa berubah. Mohon cek harga final pada etalase resmi.',true];
-if(/(beli|checkout|bayar|pembayaran|cara membeli|link|tautan|order)/.test(s))return ['Cara membeli: buka etalase resmi, pilih ebook, lalu ikuti instruksi checkout dan pembayaran yang tersedia di Lynk.id. Setelah pembayaran, ikuti petunjuk akses/download dari platform.',true];
+function localAnswer(q){const s=q.toLowerCase();
+if(/^(hai|halo|hello|assalam|pagi|siang|sore|malam)/.test(s))return ['Halo kak! 👋 Selamat datang di Ebook Digital. Saya SARA, teman belanja sekaligus admin yang siap bantu sampai kakak menemukan ebook yang pas. Boleh tahu kakak sedang ingin belajar apa—bisnis, jualan online, konten, desain, atau affiliate? Biar saya rekomendasikan yang paling sesuai 😊',false];
+if(/(katalog|daftar ebook|semua ebook|produk apa)/.test(s))return ['Siap kak! Ini katalog yang tercatat di sistem saya:\n'+products.map(p=>'• '+p.name+' — '+p.price).join('\n')+'\n\nHarga dan ketersediaan bisa berubah ya. Cek detail serta harga final di etalase resmi. Kalau kakak ceritakan tujuan belajarnya, saya bantu pilihkan yang paling cocok.',true];
+if(/(beli|checkout|bayar|pembayaran|cara membeli|link|tautan|order)/.test(s))return ['Dengan senang hati, kak 😊 Caranya mudah:\n1. Buka etalase resmi Ebook Digital.\n2. Pilih ebook yang kakak inginkan.\n3. Baca deskripsi dan cek harga terbaru.\n4. Tekan beli/checkout lalu ikuti instruksi pembayaran di Lynk.id.\n5. Setelah selesai, ikuti petunjuk akses atau download dari platform.\n\nKalau sudah menemukan ebook yang cocok, jangan cuma disimpan di keranjang ya kak 😄 Silakan lanjut checkout melalui tautan resmi ini.',true];
 if(/(komplain|belum masuk|belum diterima|gagal|akses|download|file|refund|pengembalian)/.test(s))return ['Maaf ya kak atas kendalanya. Saya tidak dapat melihat status transaksi secara langsung. Siapkan nomor pesanan dan bukti pembayaran, lalu hubungi penjual melalui kanal bantuan yang tersedia di halaman Lynk.id. Jangan pernah kirim PIN, password, atau OTP.',true];
-if(/(mahal|diskon|promo|murah|nego)/.test(s))return ['Saya paham kak 😊 Ada beberapa pilihan dengan harga awal yang tertera pada data katalog. Promo dan harga final mengikuti informasi terbaru di etalase, jadi silakan cek tautan toko ya.',true];
-const found=products.filter(p=>p.tags.some(tag=>s.includes(tag))||s.includes(p.name.toLowerCase()));if(found.length)return ['Siap kak! Ini beberapa pilihan yang relevan:\n'+found.slice(0,4).map(p=>'• '+p.name+' — '+p.price).join('\n')+'\n\nHarga dapat berubah; cek detail dan deskripsi terbaru di toko.',true];
-return ['Terima kasih sudah bertanya, kak. Saya belum menemukan jawaban yang cukup akurat dari panduan lokal. Saya bisa bantu pertanyaan tentang katalog, rekomendasi ebook, harga yang tercatat, manfaat umum, cara pembelian, dan kendala akses. Untuk pertanyaan khusus tentang isi/bonus atau status pesanan, cek deskripsi produk atau hubungi admin toko agar tidak mendapat informasi yang keliru.',true]}
+if(/(mahal|diskon|promo|murah|nego|budget|uang)/.test(s))return ['Paham kok kak, sebelum membeli tentu ingin memastikan manfaatnya sepadan 😊 Kita bisa pilih sesuai kebutuhan dan anggaran. Ada beberapa ebook dengan harga referensi mulai Rp5.000, tetapi harga final dan promo mengikuti etalase resmi. Kakak lebih ingin belajar topik apa? Saya bantu carikan pilihan yang paling relevan supaya tidak salah beli.',true];
+if(/(ragu|takut|yakin|cocok|worth it|bermanfaat|manfaat)/.test(s))return ['Wajar banget kalau kakak ingin memastikan dulu sebelum checkout. Saran saya, pilih ebook yang topiknya benar-benar menjawab kebutuhan kakak saat ini. Ebook digital bisa menjadi panduan dan sumber ide, tetapi hasil praktik tetap bergantung pada usaha dan penerapannya. Ceritakan target kakak, nanti saya bantu cocokkan dengan pilihan yang tersedia. Kalau sudah pas, kakak bisa cek deskripsi lengkapnya di etalase resmi 😊',true];
+const found=products.filter(p=>p.tags.some(tag=>s.includes(tag))||s.includes(p.name.toLowerCase()));if(found.length)return ['Siap kak! Dari kebutuhan yang kakak sampaikan, ini pilihan yang mungkin relevan:\n'+found.slice(0,3).map(p=>'• '+p.name+' — '+p.price).join('\n')+'\n\nKenapa saya sarankan? Pilih berdasarkan topik yang paling dekat dengan tujuan kakak, bukan sekadar ikut tren. Harga di atas hanya referensi; cek deskripsi dan harga terbaru di toko. Kalau salah satunya cocok, kakak bisa langsung lihat detail dan checkout di etalase resmi. Mau saya bantu bandingkan?',true];
+return ['Terima kasih sudah cerita, kak. Saya siap bantu dari memilih ebook sampai memahami cara checkout. Supaya rekomendasinya tepat, boleh ceritakan tujuan utama kakak saat ini? Misalnya ingin mulai usaha, meningkatkan jualan, membuat konten, belajar desain, atau mencoba affiliate. Saya akan bantu pilihkan tanpa asal menawarkan 😊',true]}
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function showTypedAnswer(text,link=false){
   const el=add('','bot');const t=el.firstChild;const chars=Array.from(String(text));
@@ -53,13 +55,17 @@ async function showTypedAnswer(text,link=false){
 async function ask(q){
   const wait=add('SARA sedang membaca pertanyaan kak','bot');wait.classList.add('typing');send.disabled=true;
   try{
-
+    const res=await fetch('chat.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,history:conversation.slice(-12)})});
+    const raw=await res.text();let data;try{data=JSON.parse(raw)}catch{throw new Error('Server mengirim respons yang bukan JSON. Periksa konfigurasi PHP/hosting.')}
     if(!res.ok||!data.ok)throw new Error(data.error||'Layanan sedang tidak tersedia.');
     wait.remove();const answer=data.reply||'Maaf kak, jawaban belum tersedia.';
     conversation.push({role:'user',content:q},{role:'assistant',content:answer});
     await showTypedAnswer(answer,!!data.store_link);
-  }catch
+  }catch(err){
+    wait.remove();const [reply,link]=localAnswer(q);await showTypedAnswer(reply+'\n\nCatatan: '+err.message,link);
+  }finally{send.disabled=false;input.focus()}
+}
 form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');input.value='';ask(q)});
 document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.q;add(q,'user');ask(q)}));
-add('Halo kak! 👋 Saya SARA, admin Ebook Digital. Silakan tanyakan apa saja—tentang ebook, ide usaha, AI, pemasaran, bisnis online, rekomendasi produk, harga, maupun cara pembelian. Saya akan berusaha memberi penjelasan yang lebih lengkap, langkah demi langkah, dan mudah dipahami. Untuk informasi transaksi atau harga terbaru, saya tetap akan mengarahkan kakak ke etalase resmi agar tidak salah informasi. 😊');
+add('Halo kak! 👋 Selamat datang di Ebook Digital. Saya SARA, admin yang siap bantu kakak menemukan ebook paling sesuai. Mau belajar bisnis, jualan online, konten, desain, atau affiliate? Ceritakan kebutuhan kakak ya—saya bantu pilihkan, jelaskan manfaatnya, dan pandu sampai checkout kalau sudah cocok. Santai saja, kita cari yang paling pas 😊');
 </script></body></html>
