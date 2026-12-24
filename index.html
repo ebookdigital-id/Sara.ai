@@ -49,13 +49,13 @@ async function showTypedAnswer(text,link=false){
   const step=Math.max(1,Math.ceil(chars.length/(delay/22)));
   for(let i=0;i<chars.length;i+=step){t.textContent=chars.slice(0,i+step).join('');messages.scrollTop=messages.scrollHeight;await sleep(22)}
   t.textContent=String(text);
-  if(link){const a=document.createElement('a');a.className='cta';a.href=STORE;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Buka Katalog & Checkout';el.appendChild(a)}
+  if(link){const a=document.createElement;a.className='cta';a.href=STORE;a.target='_blank';a.rel='';a.textContent='Buka Katalog & Checkout';el.appendChild(a)}
   messages.scrollTop=messages.scrollHeight;
 }
 async function ask(q){
   const wait=add('SARA sedang membaca pertanyaan kak','bot');wait.classList.add('typing');send.disabled=true;
   try{
-    const res=await fetch('',{method:'',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,history:conversation.slice(-12)})});
+    const res=await fetch('',{method:'',headers:{'':''},body:JSON.stringify({message:q,history:conversation.slice(-12)})});
     const raw=await res.text();let data;try{data=JSON.parse(raw)}catch{throw new Error('')}
     if(!res.ok||!data.ok)throw new Error(data.error||'Layanan sedang tidak tersedia.');
     wait.remove();const answer=data.reply||'Maaf kak, jawaban belum tersedia.';
