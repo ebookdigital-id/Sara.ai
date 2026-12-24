@@ -1,33 +1,54 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f28c18"><title>SARA AI | Ebook Digital</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SARA AI Premium | Ebook Digital</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#fff8ef;color:#28231f;display:grid;min-height:100vh;place-items:center;padding:16px}
-.app{width:min(100%,520px);height:min(850px,94vh);background:white;border-radius:22px;box-shadow:0 12px 45px #5d37151c;display:flex;flex-direction:column;overflow:hidden}
-header{background:linear-gradient(120deg,#f28c18,#ffc247);padding:20px;color:#fff}
-h1{margin:0;font-size:23px}header p{margin:4px 0 0;font-size:13px}
-#chat{padding:16px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px}
-.msg{padding:12px 14px;border-radius:16px;max-width:88%;line-height:1.45;white-space:pre-wrap}
-.bot{background:#fff1dc;align-self:flex-start}.user{background:#f28c18;color:white;align-self:flex-end}
-.quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 12px}
-.quick button{border:1px solid #f0b45d;background:#fffaf2;color:#77420b;border-radius:20px;padding:8px 11px}
-form{display:flex;gap:8px;padding:12px;border-top:1px solid #eee}
-input{flex:1;min-width:0;padding:13px;border:1px solid #ddd;border-radius:14px;font:inherit}
-form button{background:#f28c18;color:white;border:0;border-radius:14px;padding:0 18px;font-weight:700}
-footer{text-align:center;font-size:12px;color:#888;padding:0 12px 12px}
-a{color:#a95500}
-</style></head><body><main class="app"><header><h1>✨ SARA AI</h1><p>Admin & Sales Assistant • Ebook Digital</p></header>
-<div id="chat"><div class="msg bot">Halo! 👋 Saya SARA, asisten Ebook Digital. Mau cari ebook untuk belajar jualan, bikin konten, atau menambah ide usaha?</div></div>
-<div class="quick"><button data-q="Rekomendasikan ebook untuk pemula">Rekomendasi ebook</button><button data-q="Tampilkan daftar produk dan harga">Daftar produk</button><button data-q="Bagaimana cara membeli ebook?">Cara membeli</button></div>
-<form id="form"><input id="input" placeholder="Tulis pertanyaan Anda..." autocomplete="off" required><button>Kirim</button></form>
-<footer>Checkout melalui <a href="https://lynk.id/ebookdigital_id" target="_blank" rel="noopener">Lynk.id/ebookdigital_id</a></footer></main>
+:root{--o:#ef8c27;--ink:#222;--muted:#737982;--line:#eee3d8;--bg:#fff9f2}*{box-sizing:border-box}body{margin:0;background:#f7f4f0;color:var(--ink);font:14px/1.5 system-ui,Arial}
+.top{background:linear-gradient(110deg,#e97e17,#f5a33e);color:white;padding:18px max(18px,calc((100vw - 1100px)/2));display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:white;color:var(--o);font-size:23px;font-weight:900}.top h1{font-size:19px;margin:0}.top p{margin:2px 0 0;font-size:12px}.pill{margin-left:auto;background:#ffffff30;padding:5px 10px;border-radius:20px;font-size:11px}
+.wrap{max-width:1100px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns: minmax(0,1.45fr) minmax(270px,.8fr);gap:16px}.panel{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #40200b08}.head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.head h2{font-size:15px;margin:0}.sub{color:var(--muted);font-size:12px}#chat{height:490px;overflow:auto;padding:16px;background:#fffdfb;display:flex;flex-direction:column;gap:11px}.msg{max-width:88%;padding:11px 13px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:#f4f0eb;align-self:flex-start}.user{background:#fff0df;align-self:flex-end}.msg a{color:#a9550d;font-weight:700}.quick{padding:10px 14px;display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid var(--line)}button{cursor:pointer;font:inherit}.quick button,.secondary{background:#fffaf4;border:1px solid #efc99f;color:#814817;border-radius:20px;padding:7px 10px;font-size:12px}form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}input,textarea,select{font:inherit;border:1px solid #ded8d1;border-radius:10px;padding:10px;width:100%;min-width:0}form input{border-radius:22px} .primary{background:var(--o);border:0;color:white;font-weight:700;border-radius:22px;padding:10px 17px}.side{padding:16px}.side h3{margin:0 0 10px;font-size:14px}.product{padding:10px 0;border-bottom:1px solid #f0ece7}.product:last-child{border:0}.product strong{display:block}.price{color:#c46b18;font-weight:700}.product small{color:var(--muted)}.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.tabs{display:flex;gap:6px}.tabs button{border:0;border-radius:9px;padding:7px 10px;background:#f4f0eb}.tabs button.active{background:#ffe4c6;color:#85480e;font-weight:700}.admin{display:none;padding:16px}.admin.show{display:block}.admin label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}.admin textarea{min-height:80px}.notice{background:#fff5e8;border:1px solid #f4d6b4;padding:10px;border-radius:10px;color:#70451e;font-size:12px;margin:12px 0}.footer{text-align:center;color:#8a8178;font-size:11px;padding:0 10px 18px}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}.side{order:2}#chat{height:55vh;min-height:360px}.top{padding:14px}.pill{font-size:10px}}
+</style></head><body>
+<header class="top"><div class="logo">S</div><div><h1>SARA AI PREMIUM</h1><p>Admin & Sales Assistant · Ebook Digital</p></div><span class="pill">● ONLINE</span></header>
+<div class="wrap">
+<section class="panel">
+ <div class="head"><div><h2>Chat bersama SARA</h2><div class="sub">Tanyakan kebutuhanmu, SARA bantu pilihkan ebook.</div></div><div class="tabs"><button id="chatTab" class="active">Chat</button><button id="adminTab">Admin</button></div></div>
+ <div id="chat"></div>
+ <div class="quick"><button data-q="Saya pemula, ebook apa yang cocok?">Ebook pemula</button><button data-q="Saya ingin belajar bisnis kuliner">Bisnis kuliner</button><button data-q="Ada ebook TikTok Affiliate?">TikTok Affiliate</button><button data-q="Bagaimana cara checkout?">Cara checkout</button></div>
+ <form id="form"><input id="msg" placeholder="Tulis pesan untuk SARA..." autocomplete="off" required><button class="primary">Kirim</button></form>
+ <div class="admin" id="admin">
+  <h3>Pengaturan admin</h3>
+  <div class="notice">Mode admin memakai password yang diatur pada file .env. Jangan masukkan API key AI di halaman ini.</div>
+  <label>Password admin</label><input id="adminPass" type="password" placeholder="Password admin">
+  <button class="primary" id="loadAdmin" style="margin-top:9px">Masuk / Muat katalog</button>
+  <div id="adminArea" style="display:none">
+   <label>Nama produk</label><input id="pname">
+   <label>Harga tampil</label><input id="pprice" placeholder="Rp10.000">
+   <label>Deskripsi singkat</label><textarea id="pdesc"></textarea>
+   <label>Kata kunci (pisahkan koma)</label><input id="ptags" placeholder="contoh: bisnis, pemula">
+   <button class="primary" id="addProduct" style="margin-top:10px">Tambah produk</button>
+   <div id="adminProducts"></div>
+  </div>
+ </div>
+</section>
+<aside class="panel"><div class="side"><h3>Etalase Ebook Digital</h3><div class="sub">Harga dan detail dapat berubah. Konfirmasi di toko resmi.</div><div id="products"></div><div class="actions"><a class="primary" style="text-decoration:none" href="https://lynk.id/ebookdigital_id" target="_blank" rel="noopener">Buka toko & checkout ↗</a></div><div class="notice">SARA tidak dapat memverifikasi pembayaran atau status pesanan. Transaksi diselesaikan di Lynk.id.</div></div></aside>
+</div><div class="footer">Ebook Digital · SARA AI Premium · Bantuan dan pembelian melalui Lynk.id</div>
 <script>
-const chat=document.querySelector('#chat'),form=document.querySelector('#form'),input=document.querySelector('#input');
-let messages=[];
-function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
-async function send(text){if(!text.trim())return;add(text,'user');messages.push({role:'user',content:text});input.value='';const wait='Sedang mengetik…';add(wait,'bot');const pending=chat.lastChild;
-try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages})});const data=await r.json();pending.remove();if(!r.ok)throw new Error(data.error||'Gagal menghubungi AI');add(data.reply,'bot');messages.push({role:'assistant',content:data.reply})}
-catch(e){pending.remove();add(e.message,'bot')}
-}
-form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
-document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));
+const STORE='https://lynk.id/ebookdigital_id';let products=[];let history=[];
+const $=id=>document.getElementById(id);
+function bubble(text,who='bot'){let d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight}
+function showProducts(){ $('products').innerHTML='';products.forEach(p=>{let d=document.createElement('div');d.className='product';let b=document.createElement('strong');b.textContent=p.name;let pr=document.createElement('div');pr.className='price';pr.textContent=p.price||'Cek harga';let sm=document.createElement('small');sm.textContent=p.description||'';d.append(b,pr,sm);$('products').append(d)})}
+async function loadProducts(){try{let r=await fetch('/api/products');if(!r.ok)throw 0;products=await r.json()}catch(e){products=FALLBACK}showProducts()}
+const FALLBACK=[{"name": "Cuan dari HP", "price": "Rp5.000", "description": "Panduan digital untuk mengenal peluang aktivitas produktif melalui HP.", "url": "https://lynk.id/ebookdigital_id", "tags": ["pemula", "hp", "online", "cuan"]}, {"name": "Panduan Jualan Ibu Rumah Tangga", "price": "Rp5.000", "description": "Panduan ide dan langkah awal berjualan untuk ibu rumah tangga.", "url": "https://lynk.id/ebookdigital_id", "tags": ["jualan", "ibu rumah tangga", "jualan online"]}, {"name": "115 Tips Bisnis Kuliner", "price": "Rp7.000", "description": "Kumpulan tips untuk membantu memulai dan mengembangkan usaha kuliner.", "url": "https://lynk.id/ebookdigital_id", "tags": ["kuliner", "makanan", "bisnis kuliner"]}, {"name": "Ide Usaha Kaki Lima", "price": "Rp10.000", "description": "Inspirasi ide usaha kaki lima.", "url": "https://lynk.id/ebookdigital_id", "tags": ["usaha", "kaki lima"]}, {"name": "30 Ide Konten FB Pro", "price": "Rp10.000", "description": "Inspirasi ide konten untuk Facebook Pro.", "url": "https://lynk.id/ebookdigital_id", "tags": ["fb pro", "facebook", "konten"]}, {"name": "Tips Sukses FB Pro", "price": "Rp15.000", "description": "Materi tips untuk mengembangkan aktivitas Facebook Pro.", "url": "https://lynk.id/ebookdigital_id", "tags": ["fb pro", "facebook"]}, {"name": "Cuan dari Canva", "price": "Rp9.000", "description": "Panduan mengenal peluang berkarya menggunakan Canva.", "url": "https://lynk.id/ebookdigital_id", "tags": ["canva", "desain"]}, {"name": "345 Hook TikTok Affiliate", "price": "Rp70.000", "description": "Kumpulan hook untuk membantu membuat konten TikTok Affiliate.", "url": "https://lynk.id/ebookdigital_id", "tags": ["tiktok", "affiliate", "hook"]}, {"name": "540+ Produk Digital Premium", "price": "Rp99.000", "description": "Paket produk digital premium sesuai keterangan pada etalase. Periksa detail terbaru sebelum membeli.", "url": "https://lynk.id/ebookdigital_id", "tags": ["produk digital", "bundling", "paket", "premium"]}];
+async function send(text){if(!text.trim())return;bubble(text,'user');history.push({role:'user',content:text});$('msg').value='';let wait=document.createElement('div');wait.className='msg bot';wait.textContent='SARA sedang menyiapkan jawaban…';$('chat').append(wait);
+try{let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:history.slice(-10)})});let data=await r.json();wait.remove();let answer=data.reply||data.error||'Maaf kak, SARA belum bisa menjawab saat ini.';bubble(answer);history.push({role:'assistant',content:answer})}catch(e){wait.remove();bubble(localReply(text))}}
+function localReply(t){let q=t.toLowerCase();let found=products.filter(p=>(p.tags||[]).some(x=>q.includes(x.toLowerCase()))||q.includes(p.name.toLowerCase())).slice(0,3);
+if(/checkout|beli|bayar|pembayaran/.test(q))return 'Untuk membeli, buka toko resmi, pilih produk, lalu ikuti instruksi checkout dan pembayaran Lynk.id: '+STORE;
+if(found.length)return 'Siap kak! Ini rekomendasi yang relevan:\\n'+found.map(p=>'• '+p.name+' — '+(p.price||'cek harga')).join('\\n')+'\\n\\nDetail dan checkout: '+STORE;
+return 'Halo kak! SARA siap bantu 😊 Kakak ingin belajar bisnis kuliner, jualan online, Canva, FB Pro, atau TikTok Affiliate? Ceritakan kebutuhan dan budget agar saya bisa merekomendasikan ebook.'}
+$('form').addEventListener('submit',e=>{e.preventDefault();send($('msg').value)});
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>send(b.dataset.q));
+$('chatTab').onclick=()=>{ $('admin').classList.remove('show');$('chat').style.display='flex';document.querySelector('.quick').style.display='flex';$('form').style.display='flex';$('chatTab').classList.add('active');$('adminTab').classList.remove('active')};
+$('adminTab').onclick=()=>{ $('admin').classList.add('show');$('chat').style.display='none';document.querySelector('.quick').style.display='none';$('form').style.display='none';$('adminTab').classList.add('active');$('chatTab').classList.remove('active')};
+$('loadAdmin').onclick=async()=>{let r=await fetch('/api/admin/products',{headers:{'x-admin-password':$('adminPass').value}});if(!r.ok){alert('Password salah atau server belum aktif.');return}products=await r.json();showProducts();$('adminArea').style.display='block';renderAdmin()};
+function renderAdmin(){$('adminProducts').innerHTML='';products.forEach((p,i)=>{let d=document.createElement('div');d.className='product';d.textContent=p.name+' — '+p.price;let del=document.createElement('button');del.className='secondary';del.textContent='Hapus';del.onclick=async()=>{let r=await fetch('/api/admin/products/'+i,{method:'DELETE',headers:{'x-admin-password':$('adminPass').value}});if(r.ok){products=await r.json();showProducts();renderAdmin()}};d.append(' ',del);$('adminProducts').append(d)})}
+$('addProduct').onclick=async()=>{let p={name:$('pname').value.trim(),price:$('pprice').value.trim(),description:$('pdesc').value.trim(),tags:$('ptags').value.split(',').map(x=>x.trim()).filter(Boolean),url:STORE};if(!p.name){alert('Isi nama produk');return}let r=await fetch('/api/admin/products',{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':$('adminPass').value},body:JSON.stringify(p)});if(r.ok){products=await r.json();showProducts();renderAdmin();$('pname').value=$('pprice').value=$('pdesc').value=$('ptags').value=''}else alert('Gagal menyimpan produk')};
+bubble('Halo kak! 👋 Saya SARA, admin Ebook Digital. Ceritakan tujuan belajar atau usaha yang ingin kakak kembangkan. Saya bantu pilihkan ebook yang sesuai. 😊');loadProducts();
 </script></body></html>
