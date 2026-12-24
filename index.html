@@ -19,6 +19,7 @@ header{padding:18px;background:linear-gradient(120deg,#f28c28,#f7ad48);color:#ff
 <script>
 const STORE='https://lynk.id/ebookdigital_id';
 const messages=document.getElementById('messages'), form=document.getElementById('chatForm'), input=document.getElementById('question'), send=document.getElementById('sendBtn');
+const conversation=[]; // konteks percakapan selama sesi ini
 function add(text,who='bot',link=false){const el=document.createElement('div');el.className='msg '+who;const t=document.createElement('div');t.textContent=text;el.appendChild(t);if(link){const a=document.createElement('a');a.className='cta';a.href=STORE;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Buka Katalog & Checkout';el.appendChild(a)}messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
 const products=[
 {name:'Cuan dari HP',price:'Rp5.000',tags:['pemula','hp','online','cuan','penghasilan']},
@@ -38,8 +39,31 @@ if(/(komplain|belum masuk|belum diterima|gagal|akses|download|file|refund|pengem
 if(/(mahal|diskon|promo|murah|nego)/.test(s))return ['Saya paham kak 😊 Ada beberapa pilihan dengan harga awal yang tertera pada data katalog. Promo dan harga final mengikuti informasi terbaru di etalase, jadi silakan cek tautan toko ya.',true];
 const found=products.filter(p=>p.tags.some(tag=>s.includes(tag))||s.includes(p.name.toLowerCase()));if(found.length)return ['Siap kak! Ini beberapa pilihan yang relevan:\n'+found.slice(0,4).map(p=>'• '+p.name+' — '+p.price).join('\n')+'\n\nHarga dapat berubah; cek detail dan deskripsi terbaru di toko.',true];
 return ['Terima kasih sudah bertanya, kak. Saya belum menemukan jawaban yang cukup akurat dari panduan lokal. Saya bisa bantu pertanyaan tentang katalog, rekomendasi ebook, harga yang tercatat, manfaat umum, cara pembelian, dan kendala akses. Untuk pertanyaan khusus tentang isi/bonus atau status pesanan, cek deskripsi produk atau hubungi admin toko agar tidak mendapat informasi yang keliru.',true]}
-async function ask(q){const wait=add('SARA sedang menyiapkan jawaban…','bot');wait.classList.add('typing');send.disabled=true;try{const res=await fetch('chat.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});const raw=await res.text();let data;try{data=JSON.parse(raw)}catch{throw new Error('Server mengirim respons yang bukan JSON. Periksa konfigurasi PHP/hosting.')}if(!res.ok||!data.ok)throw new Error(data.error||'Layanan sedang tidak tersedia.');wait.remove();add(data.reply||'Maaf kak, jawaban belum tersedia.', 'bot',!!data.store_link)}catch(err){wait.remove();const [reply,link]=localAnswer(q);add(reply+'\n\nCatatan: '+err.message,'bot',link)}finally{send.disabled=false;input.focus()}}
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function showTypedAnswer(text,link=false){
+  const el=add('','bot');const t=el.firstChild;const chars=Array.from(String(text));
+  // Jeda singkat seperti admin sedang membaca dan mengetik, lalu tampilkan bertahap.
+  const delay=Math.max(2200,Math.min(8500,chars.length*17));
+  const step=Math.max(1,Math.ceil(chars.length/(delay/22)));
+  for(let i=0;i<chars.length;i+=step){t.textContent=chars.slice(0,i+step).join('');messages.scrollTop=messages.scrollHeight;await sleep(22)}
+  t.textContent=String(text);
+  if(link){const a=document.createElement('a');a.className='cta';a.href=STORE;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Buka Katalog & Checkout';el.appendChild(a)}
+  messages.scrollTop=messages.scrollHeight;
+}
+async function ask(q){
+  const wait=add('SARA sedang membaca pertanyaan kak','bot');wait.classList.add('typing');send.disabled=true;
+  try{
+    const res=await fetch('chat.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,history:conversation.slice(-12)})});
+    const raw=await res.text();let data;try{data=JSON.parse(raw)}catch{throw new Error('Server mengirim respons yang bukan JSON. Periksa konfigurasi PHP/hosting.')}
+    if(!res.ok||!data.ok)throw new Error(data.error||'Layanan sedang tidak tersedia.');
+    wait.remove();const answer=data.reply||'Maaf kak, jawaban belum tersedia.';
+    conversation.push({role:'user',content:q},{role:'assistant',content:answer});
+    await showTypedAnswer(answer,!!data.store_link);
+  }catch(err){
+    wait.remove();const [reply,link]=localAnswer(q);await showTypedAnswer(reply+'\n\nCatatan: '+err.message,link);
+  }finally{send.disabled=false;input.focus()}
+}
 form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');input.value='';ask(q)});
 document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.q;add(q,'user');ask(q)}));
-add('Halo kak! 👋 Saya SARA, admin Ebook Digital. Tanyakan apa saja seputar ebook, rekomendasi, katalog, harga, atau cara pembelian. Jika pertanyaannya di luar panduan toko, saya akan bantu arahkan agar informasinya tetap akurat. 😊');
+add('Halo kak! 👋 Saya SARA, admin Ebook Digital. Silakan tanyakan apa saja—tentang ebook, ide usaha, AI, pemasaran, bisnis online, rekomendasi produk, harga, maupun cara pembelian. Saya akan berusaha memberi penjelasan yang lebih lengkap, langkah demi langkah, dan mudah dipahami. Untuk informasi transaksi atau harga terbaru, saya tetap akan mengarahkan kakak ke etalase resmi agar tidak salah informasi. 😊');
 </script></body></html>
