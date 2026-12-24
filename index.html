@@ -62,7 +62,7 @@ async function ask(q){
     conversation.push({role:'user',content:q},{role:'assistant',content:answer});
     await showTypedAnswer(answer,!!data.store_link);
   }catch(err){
-    wait.remove();const [reply,link]=localAnswer(q);await showTypedAnswer(reply+'\n\nCatatan: '+err.message,link);
+    wait.remove();const [reply,link]=localAnswer(q);await showTypedAnswer(reply+''+err.message,link);
   }finally{send.disabled=false;input.focus()}
 }
 form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');input.value='';ask(q)});
